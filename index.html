@@ -1,0 +1,96 @@
+options: ["Decentralized", "Latency-Optimized", "Gamified", "Automated"],
+        correct: 1
+      },
+      {
+        question: "What kind of data can Rialo stream?",
+        options: ["Sports Stats", "Weather Reports", "Financial Market Data", "Music Charts"],
+        correct: 2
+      },
+      {
+        question: "Which feature allows developers to integrate data directly?",
+        options: ["Middleware API", "Direct API Access", "SDK Only", "Cloud Gateway"],
+        correct: 1
+      },
+      {
+        question: "What’s a common use case of Rialo?",
+        options: ["Gaming", "Live Trading Dashboard", "Social Networking", "Education"],
+        correct: 1
+      },
+      {
+        question: "What symbol color theme does Rialo use?",
+        options: ["Neon Blue", "Monochrome Beige/Black", "Gradient Pink", "Cyan/Orange"],
+        correct: 1
+      },
+      {
+        question: "What’s Rialo’s user slogan on X banner?",
+        options: ["Welcome to Markets", "Say Hello to Rialo", "Trade in Real Time", "Rebuild Finance"],
+        correct: 1
+      },
+      {
+        question: "What kind of experience is Rialo bringing to TradFi users?",
+        options: ["Mobile-first Banking", "Desktop Bloomberg-like View", "Crypto Portfolio Tracking", "News Aggregation"],
+        correct: 1
+      },
+      {
+        question: "What is Rialo’s most distinct advantage?",
+        options: ["AI-Generated Insights", "Low Latency + High Throughput", "Cloud Storage", "Security Tokens"],
+        correct: 1
+      },
+      {
+        question: "What kind of developers would love Rialo’s Apex Network?",
+        options: ["Web3 Game Devs", "Fintech & Quant Devs", "E-commerce Devs", "AR/VR Creators"],
+        correct: 1
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById('question');
+    const optionsEl = document.getElementById('options');
+    const nextBtn = document.getElementById('next-btn');
+    const resultEl = document.getElementById('result');
+
+    function loadQuestion() {
+      const q = quizData[currentQuestion];
+      questionEl.textContent = Q${currentQuestion + 1}: ${q.question};
+      optionsEl.innerHTML = '';
+      q.options.forEach((option, i) => {
+        const btn = document.createElement('button');
+        btn.classList.add('option');
+        btn.textContent = option;
+        btn.addEventListener('click', () => checkAnswer(i));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected) {
+      const q = quizData[currentQuestion];
+      if (selected === q.correct) {
+        score++;
+      }
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      questionEl.textContent = "Quiz Completed 🎉";
+      optionsEl.innerHTML = "";
+      nextBtn.style.display = "none";
+      resultEl.innerHTML = You scored <strong>${score}</strong> out of <strong>${quizData.length}</strong>!;
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+      }
+    });
+
+    loadQuestion();
+  </script>
+</body>
+</html>
